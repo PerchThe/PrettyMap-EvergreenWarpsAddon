@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+}
+
+group = 'ever.green'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc-repo'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+sourceSets {
+    stubs {
+        java.srcDir 'src/stubs/java'
+    }
+}
+
+dependencies {
+    stubsCompileOnly 'io.papermc.paper:paper-api:26.2.build.112-stable'
+    compileOnly 'io.papermc.paper:paper-api:26.2.build.112-stable'
+    compileOnly sourceSets.stubs.output
+}
+
+def targetJavaVersion = 25
+java {
+    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+    sourceCompatibility = javaVersion
+    targetCompatibility = javaVersion
+    if (JavaVersion.current() < javaVersion) {
+        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(targetJavaVersion)
+}
+
+tasks.named('jar') {
+    archiveFileName = "${project.name}-${project.version}.jar"
+    // Package ONLY main module classes & resources — never compile-only stubs
+    from sourceSets.main.output
+}

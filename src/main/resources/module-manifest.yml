@@ -1,0 +1,5 @@
+module-name: evergreenwarps
+entry-class: ever.green.warps.prettymap.EvergreenWarpsModule
+author: KayaLambrex
+expected-plugin-class: com.minecraftcitiesnetwork.prettymap.PrettyMapPlugin
+reloadable: true

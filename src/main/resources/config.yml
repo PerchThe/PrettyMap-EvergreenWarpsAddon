@@ -1,0 +1,33 @@
+# PrettyMap-EvergreenWarpsAddon Configuration
+# Saved at /plugins/PrettyMap/settings/modules/evergreenwarps.yml
+
+# Layer title and default visibility on the PrettyMap web page.
+name: Warps
+shown-at-first: true
+order: 10
+
+# Show warp owners and whether to show password/whitelisted warps (locked warps never show).
+owners: true
+restricted: false
+
+# Optional filter lists (e.g. world names or category ids like shops, community, minigames, others)
+hide-worlds: []
+hide-categories: []
+
+# Icon size (0.5 to 3.0) and maximum view distance in blocks.
+size: 1.0
+farthest: 10000
+
+# Accent colors used for map markers.
+colors:
+  default: "#48ab76"
+  sponsored: "#FEC300"
+  categories:
+    shops: "#48ab76"
+    community: "#7db597"
+    minigames: "#5bc0eb"
+    others: "#a3b18a"
+
+# Refresh interval in seconds for visits, ratings, descriptions, and sponsors.
+# Warp creation and deletion update immediately via EvergreenWarps events.
+read-again-after: 30
