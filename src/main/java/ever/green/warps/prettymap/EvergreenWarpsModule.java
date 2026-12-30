@@ -11,6 +11,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.server.PluginDisableEvent;
 import org.bukkit.event.server.PluginEnableEvent;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -30,6 +31,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Pattern;
 
 /**
@@ -51,6 +53,7 @@ public final class EvergreenWarpsModule extends SimplePluginModule<PrettyMapPlug
     private EvergreenWarpsBridge bridge;
     private BukkitTask refreshTask;
     private Path settingsFile;
+    private final AtomicBoolean refreshQueued = new AtomicBoolean(false);
 
     private String warpIconId;
     private String sponsoredIconId;
@@ -134,10 +137,19 @@ public final class EvergreenWarpsModule extends SimplePluginModule<PrettyMapPlug
     @EventHandler
     public void onPluginEnable(PluginEnableEvent event) {
         if (event.getPlugin().getName().equalsIgnoreCase("EvergreenWarps") && bridge != null) {
+            bridge.invalidate();
             if (bridge.resolveApi()) {
                 bridge.registerWarpEvents(this::scheduleImmediateRefresh);
                 scheduleImmediateRefresh();
             }
+        }
+    }
+
+    @EventHandler
+    public void onPluginDisable(PluginDisableEvent event) {
+        if (event.getPlugin().getName().equalsIgnoreCase("EvergreenWarps") && bridge != null) {
+            bridge.invalidate();
+            scheduleImmediateRefresh();
         }
     }
 
@@ -230,7 +242,11 @@ public final class EvergreenWarpsModule extends SimplePluginModule<PrettyMapPlug
 
     private void scheduleImmediateRefresh() {
         if (prettyMap == null || !prettyMap.isEnabled()) return;
-        Bukkit.getScheduler().runTask(prettyMap, this::refreshNow);
+        if (!refreshQueued.compareAndSet(false, true)) return;
+        Bukkit.getScheduler().runTask(prettyMap, () -> {
+            refreshQueued.set(false);
+            refreshNow();
+        });
     }
 
     private void refreshNow() {

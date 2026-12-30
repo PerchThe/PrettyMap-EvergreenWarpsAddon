@@ -64,6 +64,13 @@ final class EvergreenWarpsBridge {
         this.logger = logger;
     }
 
+    void invalidate() {
+        apiObject = null;
+        getAllWarpsMethod = null;
+        warpClass = null;
+        unregisterWarpEvents();
+    }
+
     boolean resolveApi() {
         if (apiObject != null && getAllWarpsMethod != null) return true;
         Plugin ew = Bukkit.getPluginManager().getPlugin("EvergreenWarps");
