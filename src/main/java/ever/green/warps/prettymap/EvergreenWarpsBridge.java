@@ -38,6 +38,7 @@ final class EvergreenWarpsBridge {
             long createdAt,
             boolean locked,
             boolean whitelistEnabled,
+            boolean hiddenOnMap,
             boolean hasPassword,
             boolean sponsorActive,
             int sponsorSlot,
@@ -54,7 +55,7 @@ final class EvergreenWarpsBridge {
     private Class<?> warpClass;
     private Method mId, mName, mOwnerName, mWorld, mX, mY, mZ, mDesc, mCategory;
     private Method mVisits, mMonthlyVisits, mAvgRating, mRatingCount, mFavCount, mCreatedAt;
-    private Method mLocked, mWhitelist, mHasPassword, mSponsorActive, mSponsorSlot, mSponsorMsg;
+    private Method mLocked, mWhitelist, mHiddenOnMap, mHasPassword, mSponsorActive, mSponsorSlot, mSponsorMsg;
     private Method mCatId, mCatDisplay;
 
     private Listener dynamicEventListener;
@@ -101,7 +102,8 @@ final class EvergreenWarpsBridge {
 
         for (String eventClassName : List.of(
                 "ever.green.warps.api.events.EvergreenWarpCreateEvent",
-                "ever.green.warps.api.events.EvergreenWarpRemoveEvent")) {
+                "ever.green.warps.api.events.EvergreenWarpRemoveEvent",
+                "ever.green.warps.api.events.EvergreenWarpUpdateEvent")) {
             try {
                 Class<?> raw = Class.forName(eventClassName, false, cl);
                 if (Event.class.isAssignableFrom(raw)) {
@@ -164,6 +166,7 @@ final class EvergreenWarpsBridge {
                         (long) mCreatedAt.invoke(item),
                         (boolean) mLocked.invoke(item),
                         (boolean) mWhitelist.invoke(item),
+                        mHiddenOnMap != null && (boolean) mHiddenOnMap.invoke(item),
                         (boolean) mHasPassword.invoke(item),
                         (boolean) mSponsorActive.invoke(item),
                         (int) mSponsorSlot.invoke(item),
@@ -204,6 +207,11 @@ final class EvergreenWarpsBridge {
         mCreatedAt = cls.getMethod("getCreatedAt");
         mLocked = cls.getMethod("isLocked");
         mWhitelist = cls.getMethod("isWhitelistEnabled");
+        try {
+            mHiddenOnMap = cls.getMethod("isHiddenOnMap");
+        } catch (NoSuchMethodException e) {
+            mHiddenOnMap = null;
+        }
         mHasPassword = cls.getMethod("hasPassword");
         mSponsorActive = cls.getMethod("isSponsorActive");
         mSponsorSlot = cls.getMethod("getSponsorSlot");

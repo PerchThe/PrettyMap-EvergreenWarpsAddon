@@ -259,7 +259,7 @@ public final class EvergreenWarpsModule extends SimplePluginModule<PrettyMapPlug
         }
 
         for (EvergreenWarpsBridge.WarpSnapshot w : warps) {
-            if (w.locked()) continue;
+            if (w.locked() || w.hiddenOnMap()) continue;
             if (!showRestricted && (w.hasPassword() || w.whitelistEnabled())) continue;
 
             String worldKey = w.world().toLowerCase(Locale.ROOT);
