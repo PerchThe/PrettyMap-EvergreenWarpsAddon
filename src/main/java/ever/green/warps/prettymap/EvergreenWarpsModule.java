@@ -106,6 +106,7 @@ public final class EvergreenWarpsModule extends SimplePluginModule<PrettyMapPlug
     @Override
     public CompletableFuture<Void> reload(PrettyMapPlugin plugin) {
         loadSettings();
+        registerIcons();
         applyLayerProperties();
         if (bridge != null && bridge.resolveApi()) {
             bridge.registerWarpEvents(this::scheduleImmediateRefresh);
@@ -217,8 +218,8 @@ public final class EvergreenWarpsModule extends SimplePluginModule<PrettyMapPlug
         try {
             byte[] greenPin = PinIconGenerator.createWarpPin(new Color(0x48, 0xAB, 0x76), new Color(0x2B, 0x6E, 0x4A), false);
             byte[] goldPin = PinIconGenerator.createWarpPin(new Color(0xFE, 0xC3, 0x00), new Color(0xB8, 0x86, 0x00), true);
-            this.warpIconId = api.addIcon(prettyMap, "ew-warp", greenPin);
-            this.sponsoredIconId = api.addIcon(prettyMap, "ew-sponsored-warp", goldPin);
+            this.warpIconId = api.addIcon(prettyMap, "ew-warp-hd", greenPin);
+            this.sponsoredIconId = api.addIcon(prettyMap, "ew-sponsored-warp-hd", goldPin);
         } catch (Throwable t) {
             prettyMap.getLogger().warning("[EvergreenWarpsAddon] Failed to register pin icons: " + t.getMessage());
         }
