@@ -34,43 +34,34 @@ final class PinIconGenerator {
         g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
         g.setRenderingHint(RenderingHints.KEY_ALPHA_INTERPOLATION, RenderingHints.VALUE_ALPHA_INTERPOLATION_QUALITY);
 
-        // Soft contact shadow under the pin tip
-        g.setColor(new Color(0, 0, 0, 52));
-        g.fill(new Ellipse2D.Double(11.0 * s, 28.6 * s, 10.0 * s, 2.4 * s));
-
-        // Teardrop map pin shape centered at (16, 12.2) pointing down to (16, 29.5)
+        // Teardrop map pin shape centered at (16, 12.2) pointing down to (16, 30)
         Path2D pin = new Path2D.Double();
-        pin.moveTo(16.0 * s, 29.5 * s);
-        pin.curveTo(16.0 * s, 29.5 * s, 5.2 * s, 19.2 * s, 5.2 * s, 12.3 * s);
-        pin.curveTo(5.2 * s, 6.2 * s, 10.0 * s, 2.0 * s, 16.0 * s, 2.0 * s);
-        pin.curveTo(22.0 * s, 2.0 * s, 26.8 * s, 6.2 * s, 26.8 * s, 12.3 * s);
-        pin.curveTo(26.8 * s, 19.2 * s, 16.0 * s, 29.5 * s, 16.0 * s, 29.5 * s);
+        pin.moveTo(16.0 * s, 30.0 * s);
+        pin.curveTo(16.0 * s, 30.0 * s, 5.0 * s, 19.4 * s, 5.0 * s, 12.3 * s);
+        pin.curveTo(5.0 * s, 6.2 * s, 9.9 * s, 2.0 * s, 16.0 * s, 2.0 * s);
+        pin.curveTo(22.1 * s, 2.0 * s, 27.0 * s, 6.2 * s, 27.0 * s, 12.3 * s);
+        pin.curveTo(27.0 * s, 19.4 * s, 16.0 * s, 30.0 * s, 16.0 * s, 30.0 * s);
         pin.closePath();
 
-        // Subtle vertical gradient for depth
-        Color topFill = blend(fill, Color.WHITE, 0.16f);
-        Color bottomFill = blend(fill, border, 0.22f);
-        g.setPaint(new GradientPaint(0f, (float) (2.0 * s), topFill, 0f, (float) (29.5 * s), bottomFill));
+        // Subtle vertical gradient for clean modern depth
+        Color topFill = blend(fill, Color.WHITE, 0.14f);
+        Color bottomFill = blend(fill, border, 0.18f);
+        g.setPaint(new GradientPaint(0f, (float) (2.0 * s), topFill, 0f, (float) (30.0 * s), bottomFill));
         g.fill(pin);
 
         // Crisp border stroke
         g.setColor(border);
-        g.setStroke(new BasicStroke((float) (1.75 * s), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        g.setStroke(new BasicStroke((float) (1.6 * s), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g.draw(pin);
-
-        // Subtle inner highlight along upper edge
-        g.setColor(new Color(255, 255, 255, 55));
-        g.setStroke(new BasicStroke((float) (0.75 * s), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        g.draw(new Ellipse2D.Double(6.7 * s, 3.4 * s, 18.6 * s, 17.8 * s));
 
         // Inner emblem with subtle drop shadow: white star for sponsored, crisp white circle for standard warps
         if (drawStar) {
-            g.setColor(new Color(0, 0, 0, 45));
+            g.setColor(new Color(0, 0, 0, 42));
             g.fill(buildStar(16.0 * s, 12.8 * s, 5.4 * s, 2.35 * s, 5));
             g.setColor(Color.WHITE);
             g.fill(buildStar(16.0 * s, 12.3 * s, 5.4 * s, 2.35 * s, 5));
         } else {
-            g.setColor(new Color(0, 0, 0, 40));
+            g.setColor(new Color(0, 0, 0, 38));
             g.fill(new Ellipse2D.Double(12.0 * s, 8.7 * s, 8.0 * s, 8.0 * s));
             g.setColor(Color.WHITE);
             g.fill(new Ellipse2D.Double(12.0 * s, 8.2 * s, 8.0 * s, 8.0 * s));
